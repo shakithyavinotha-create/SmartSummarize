@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="wrap hero">
+  <div class="hero-text">
+    <span class="pill"><i class="fa-solid fa-bolt"></i> Seq2Seq &middot; LSTM Encoder-Decoder</span>
+    <h1>AI-Powered Text Summarization</h1>
+    <p class="tag">Transform Long Text into Clear, Concise Summaries with Seq2Seq AI</p>
+    <p class="lead">Summarize long articles, documents and paragraphs instantly using a Sequence-to-Sequence LSTM neural network.</p>
+    <div class="actions"><a class="btn" href="/summarizer"><i class="fa-solid fa-play"></i> Try Summarizer</a>
+    <a class="btn ghost" href="/how-it-works">Learn How It Works</a></div>
+  </div>
+  <svg class="nn" viewBox="0 0 420 340" aria-label="Neural network illustration">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+    <g id="nn-lines" stroke="url(#g)" stroke-opacity=".35" stroke-width="1.2"></g>
+    <g id="nn-nodes" fill="url(#g)"></g>
+    <text x="30" y="332" fill="#94a3b8" font-size="12">Encoder</text><text x="185" y="332" fill="#94a3b8" font-size="12">Context</text><text x="330" y="332" fill="#94a3b8" font-size="12">Decoder</text>
+  </svg>
+</section>
+<section class="wrap grid4">
+  <div class="card feat"><i class="fa-solid fa-sitemap"></i><h3>Seq2Seq Architecture</h3><p>Maps an input sequence to a shorter output sequence.</p></div>
+  <div class="card feat"><i class="fa-solid fa-microchip"></i><h3>LSTM Encoder-Decoder</h3><p>Long Short-Term Memory layers remember long-range context.</p></div>
+  <div class="card feat"><i class="fa-solid fa-gauge-high"></i><h3>Fast Summarization</h3><p>Get a summary in seconds, with word counts and compression ratio.</p></div>
+  <div class="card feat"><i class="fa-solid fa-hand-pointer"></i><h3>Simple &amp; User Friendly</h3><p>Paste text, click Summarize, then copy or download the result.</p></div>
+</section>
+{% endblock %}

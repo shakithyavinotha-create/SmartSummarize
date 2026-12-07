@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SmartSummarize{% endblock %} | Seq2Seq Text Summarization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><i class="fa-solid fa-wand-magic-sparkles"></i> SmartSummarize</a>
+  <button class="burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  <nav id="menu">
+    <a href="/" class="{{ 'on' if page=='index' }}"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="/summarizer" class="{{ 'on' if page=='summarizer' }}"><i class="fa-solid fa-file-lines"></i> Summarizer</a>
+    <a href="/how-it-works" class="{{ 'on' if page=='how-it-works' }}"><i class="fa-solid fa-diagram-project"></i> How It Works</a>
+    <a href="/about" class="{{ 'on' if page=='about' }}"><i class="fa-solid fa-circle-info"></i> About</a>
+    <a href="/model" class="{{ 'on' if page=='model' }}"><i class="fa-solid fa-brain"></i> Model</a>
+    <a href="/summarizer" class="btn btn-sm">Try Summarizer</a>
+  </nav>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="wrap">SmartSummarize &middot; Text Summarization using Seq2Seq Neural Network &middot; Dept. of Artificial Intelligence and Data Science</div></footer>
+<div id="toasts"></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body></html>

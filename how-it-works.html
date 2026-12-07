@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}How It Works{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="head"><h2>How It Works</h2><p>From pasted text to summary in seven steps.</p></div>
+  <div class="steps">
+    <div class="card step"><span class="n">1</span><i class="fa-solid fa-keyboard"></i><h3>User enters long text</h3><p>Text is sent to the Flask backend with a POST request.</p></div><span class="arr r">&rarr;</span>
+    <div class="card step"><span class="n">2</span><i class="fa-solid fa-broom"></i><h3>Text preprocessing</h3><p>Lowercasing, cleaning and removing extra whitespace.</p></div><span class="arr r">&rarr;</span>
+    <div class="card step"><span class="n">3</span><i class="fa-solid fa-scissors"></i><h3>Tokenization</h3><p>Words become integer IDs, then sequences are padded.</p></div><span class="arr r">&rarr;</span>
+    <div class="card step"><span class="n">4</span><i class="fa-solid fa-arrow-right-to-bracket"></i><h3>Encoder processes input</h3><p>Embedding + LSTM read the sequence word by word.</p></div><span class="arr r">&rarr;</span>
+    <div class="card step"><span class="n">5</span><i class="fa-solid fa-cube"></i><h3>Context vector generated</h3><p>The final LSTM states (h, c) compress the meaning.</p></div><span class="arr r">&rarr;</span>
+    <div class="card step"><span class="n">6</span><i class="fa-solid fa-arrow-right-from-bracket"></i><h3>Decoder generates summary</h3><p>Dense + Softmax picks the next word until the end token.</p></div><span class="arr r">&rarr;</span>
+    <div class="card step"><span class="n">7</span><i class="fa-solid fa-file-circle-check"></i><h3>Summary displayed</h3><p>Shown with statistics, copy and download options.</p></div>
+  </div>
+  <h2 class="sub">Architecture</h2>
+  {% include "_arch.html" %}
+</section>
+{% endblock %}

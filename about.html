@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="head"><h2>Text Summarization using Seq2Seq Neural Network</h2><p>Department of Artificial Intelligence and Data Science</p>
+  <p>This project demonstrates automatic text summarization using a Sequence-to-Sequence neural network with LSTM encoder and decoder architecture.</p></div>
+  <div class="grid3">
+    <div class="card"><h3><i class="fa-solid fa-bullseye"></i> Objective</h3><p>Build a working web application that condenses long text into short summaries using a Seq2Seq LSTM model, and explain the technique clearly.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-screwdriver-wrench"></i> Technologies Used</h3><p>HTML5, CSS3, JavaScript, Python, Flask, TensorFlow/Keras, NumPy, Pandas.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-list-check"></i> Methodology</h3><p>Preprocess and tokenize, pad, encode with an LSTM, pass the context vector to an LSTM decoder, then generate words with a softmax layer.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-newspaper"></i> Applications</h3><p>News digests, research paper abstracts, customer-review summaries, meeting notes and study aids.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-rocket"></i> Future Enhancement</h3><p>Attention mechanism, pointer-generator network, beam search, larger datasets, and Transformer-based models.</p></div>
+  </div>
+</section>
+{% endblock %}

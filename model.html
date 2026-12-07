@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Model{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="head"><h2>The Seq2Seq Model</h2><p><b>Why Seq2Seq?</b> Seq2Seq models are designed to transform one sequence into another sequence. A long article goes in, a short summary comes out, and the two can have different lengths.</p></div>
+  <div class="grid3">
+    <div class="card"><h3>Encoder</h3><p>Reads the input tokens one at a time and builds an internal representation of the text.</p></div>
+    <div class="card"><h3>Decoder</h3><p>Starts from the encoder's state and generates the summary one word at a time.</p></div>
+    <div class="card"><h3>LSTM</h3><p>A recurrent unit with input, forget and output gates that keeps long-range information and eases vanishing gradients.</p></div>
+    <div class="card"><h3>Context Vector</h3><p>The encoder's final hidden and cell states. It is the fixed-size summary of the input handed to the decoder.</p></div>
+    <div class="card"><h3>Attention (concept)</h3><p>A fixed vector can lose detail on long text. Attention lets the decoder look back at all encoder outputs at every step. It is a planned enhancement.</p></div>
+    <div class="card"><h3>Tokenization</h3><p>Text is split into words and mapped to integer IDs. Special tokens: &lt;pad&gt;, &lt;unk&gt;, &lt;start&gt;, &lt;end&gt;.</p></div>
+    <div class="card"><h3>Padding</h3><p>Sequences are cut or padded with zeros to a fixed length so they can be batched.</p></div>
+    <div class="card"><h3>Training</h3><p>Teacher forcing: the decoder receives the true previous word. Loss is sparse categorical cross-entropy, optimized with Adam.</p></div>
+    <div class="card"><h3>Inference</h3><p>The decoder starts with &lt;start&gt; and feeds its own prediction back in (greedy decoding) until &lt;end&gt;.</p></div>
+  </div>
+  <h2 class="sub">Architecture diagram</h2>
+  {% include "_arch.html" %}
+  <div class="card code"><pre>Embedding(vocab, 128) &rarr; LSTM(256, return_state)      # encoder
+Embedding(vocab, 128) &rarr; LSTM(256, initial_state=[h, c]) &rarr; Dense(vocab, softmax)   # decoder</pre></div>
+</section>
+{% endblock %}

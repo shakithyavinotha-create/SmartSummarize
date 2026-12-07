@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Summarizer{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="head"><h2>Summarizer</h2><p>Paste text and get a concise summary. <span id="engine" class="pill sm">checking model...</span></p></div>
+  <div class="card">
+    <label for="input" class="lbl">Enter Your Text</label>
+    <textarea id="input" rows="11" placeholder="Paste your article, paragraph, news content or document text here..."></textarea>
+    <div class="bar">
+      <div class="counts"><span><i class="fa-solid fa-font"></i> <b id="chars">0</b> characters</span><span><i class="fa-solid fa-align-left"></i> <b id="words">0</b> words</span></div>
+      <div class="actions">
+        <button class="btn ghost" id="exampleBtn"><i class="fa-solid fa-lightbulb"></i> Example</button>
+        <button class="btn ghost" id="clearBtn"><i class="fa-solid fa-trash"></i> Clear</button>
+        <button class="btn" id="sumBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Summarize</button>
+      </div>
+    </div>
+  </div>
+  <div id="loading" class="card center hidden"><div class="spinner"></div><p>The encoder is reading your text and the decoder is writing the summary...</p></div>
+  <div id="result" class="card hidden">
+    <div class="rhead"><h3><i class="fa-solid fa-sparkles"></i> Generated Summary</h3>
+      <div class="actions"><button class="btn ghost btn-sm" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy</button>
+      <button class="btn ghost btn-sm" id="dlBtn"><i class="fa-solid fa-download"></i> Download</button></div></div>
+    <p id="summary" class="summary"></p>
+    <div class="stats">
+      <div><b id="sWords">0</b><small>Summary words</small></div>
+      <div><b id="oWords">0</b><small>Original words</small></div>
+      <div><b id="ratio">0%</b><small>Compression ratio</small></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

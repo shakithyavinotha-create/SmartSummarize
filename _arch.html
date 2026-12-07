@@ -1,0 +1,10 @@
+<div class="arch">
+  <div class="node"><i class="fa-solid fa-keyboard"></i><b>Input Text</b><small>Raw article</small></div><span class="arr">&darr;</span>
+  <div class="node"><i class="fa-solid fa-scissors"></i><b>Tokenizer</b><small>Words &rarr; integer IDs, padding</small></div><span class="arr">&darr;</span>
+  <div class="node"><i class="fa-solid fa-table-cells"></i><b>Embedding</b><small>IDs &rarr; dense vectors</small></div><span class="arr">&darr;</span>
+  <div class="node hi"><i class="fa-solid fa-arrow-right-to-bracket"></i><b>Encoder LSTM</b><small>Reads the whole sequence</small></div><span class="arr">&darr;</span>
+  <div class="node glow"><i class="fa-solid fa-cube"></i><b>Context Vector</b><small>Final hidden + cell state (h, c)</small></div><span class="arr">&darr;</span>
+  <div class="node hi"><i class="fa-solid fa-arrow-right-from-bracket"></i><b>Decoder LSTM</b><small>Generates one word per step</small></div><span class="arr">&darr;</span>
+  <div class="node"><i class="fa-solid fa-chart-simple"></i><b>Dense + Softmax</b><small>Probability over vocabulary</small></div><span class="arr">&darr;</span>
+  <div class="node"><i class="fa-solid fa-file-circle-check"></i><b>Generated Summary</b><small>Output sequence</small></div>
+</div>
